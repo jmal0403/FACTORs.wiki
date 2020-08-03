@@ -38,6 +38,8 @@ Overview:
     <img src="SECRETs/images/Figure_01.png" width="220" height="240" />
 </p>
 
+![Figure 1.](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_01.png)
+
 ![**Figure 1. Overview of
 SECRETs framework.** Our novel framework consists of four main
 components: quality control, automated variable or gene marker
