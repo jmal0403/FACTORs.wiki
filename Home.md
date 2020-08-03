@@ -34,7 +34,8 @@ Overview:
 
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
-![ScreenShot](/images/images/Figure_01.png) ![**Figure 1. Overview of
+![ScreenShot](images/Figure_01.png) 
+![**Figure 1. Overview of
 SECRETs framework.** Our novel framework consists of four main
 components: quality control, automated variable or gene marker
 selection, functional eigenvector construction, and functional
