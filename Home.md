@@ -37,7 +37,8 @@ Overview:
 ![**Figure 1. Overview of SECRETs framework.** Our novel framework
 consists of four main components: quality control, automated variable or
 gene marker selection, functional eigenvector construction, and
-functional cross-correlation hypothesis testing.](images/Figure_01.png)
+functional cross-correlation hypothesis
+testing.](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_01.png)
 
 Description
 -----------
@@ -133,7 +134,7 @@ Now, let’s plot the CCF function of the two FEVs.
     plotCorrFunc(CCF.01, sig.1, title.1)
 
 ![**Figure 2. CCF plot of PBMC Functional Eigenvector
-**](images/Figure_02.png)
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_02.png)
 
 Conclusions
 -----------
@@ -221,7 +222,7 @@ gives us confidence in using DEA to identify state-specific markers.
     fviz_pca_ind(res.pca.1, geom="text",cex=0.8, habillage=label.3, addEllipses=TRUE) + labs(title ="PCA of 12 Monocytes and 12 Resting Macrophages")
 
 ![**Figure 3. PCA of 12 Monocytes and 12 Resting Macrophages
-**](images/Figure_03.png)
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_03.png)
 
 ### Transcriptome-wide QC
 
@@ -233,7 +234,8 @@ sample-level (top) and transcriptome-wide (bottom). Please see the
 manuscript for additional details.
 
 ![**Figure 4. Pre and post QC mRNA abundance levels for 10 Monocytes and
-12 Resting Macrophages **](images/Figure_04.png)
+12 Resting Macrophages
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_04.png)
 
 Now that the data is cleaned and normalized, we can classify our
 samples. In this example we used limma for differential expression
@@ -268,7 +270,7 @@ Let’s see a volcano plot of the results.
     with(subset(fit.1.df, fit.df$P.Value<0.01 & abs(fit.df$logFC)>2), points(fit.df$logFC, -log10(fit.df$P.Value), pch=20, col="red", cex=0.5))
 
 ![**Figure 5. Volcano plot of DE transcripts for M0 Monocytes
-**](images/Figure_05.png)
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_05.png)
 
 ### Generate functional eigenvectors
 
@@ -301,7 +303,8 @@ activation states, we can construct FEVs for each datset.
     CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
     pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
 
-![**Figure 6. CCF for M0 Monocytes **](images/Figure_06.jpg)
+![**Figure 6. CCF for M0 Monocytes
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_06.jpg)
 
 ### CCF Interpretation
 
@@ -339,7 +342,8 @@ conditions, we spiked-in 45% normally distributed additive noise to the
 al. (GSE22886).
 
 ![**Figure 7. Noise Spike-in for 10 control monocytes and 12 M0
-macrophages. **](images/Figure_07.png)
+macrophages.
+**](https://github.com/jmal0403/SECRETs/tree/master/images/Figure_07.png)
 
     X1.noise<-addNoise(as.data.frame(X.1), variables = NULL, noise = 45, method = "additive")
     X1.n.df<-as.data.frame(X1.noise$xm)
