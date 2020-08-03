@@ -35,7 +35,7 @@ Overview:
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
 
-
+background-image: url("SECRETs/images/Figure_01.png");
 <img src="SECRETs/images/Figure_01.png" width="800" />
 
 ![**Figure 1. Overview of
