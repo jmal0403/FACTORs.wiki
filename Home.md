@@ -36,7 +36,7 @@ Overview:
 
 
 
-<img src="images/Figure_01.png" width="800" />
+<img src="images/Figure_01.png", width="800" />
 
 ![**Figure 1. Overview of
 SECRETs framework.** Our novel framework consists of four main
