@@ -34,11 +34,9 @@ Overview:
 
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
-<p>
-    <img src="SECRETs/images/Figure_01.png" width="220" height="240" />
-</p>
 
-<img src="Figure_01.png" width="800" />
+
+<img src="images/Figure_01.png" width="800" />
 
 ![**Figure 1. Overview of
 SECRETs framework.** Our novel framework consists of four main
