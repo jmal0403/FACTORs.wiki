@@ -1,4 +1,5 @@
 * [Home](https://github.com/jmal0403/SECRETs/wiki#home)
+* [Installation](https://github.com/jmal0403/SECRETs/wiki#installation)
 * [Introduction](https://github.com/jmal0403/SECRETs/wiki#introduction)
 * [Overview](https://github.com/jmal0403/SECRETs/wiki#overview)
 * [Description](https://github.com/jmal0403/SECRETs/wiki#description)
