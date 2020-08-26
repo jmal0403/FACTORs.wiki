@@ -1,5 +1,5 @@
-## Home
-### Introduction
+## [Home](https://github.com/jmal0403/SECRETs/wiki#home)
+### [Introduction] (https://github.com/jmal0403/SECRETs/wiki#introduction)
 ### Overview
 ### Description
 ### Demo 1: Functional Eigenvectors using Differential Expression Analysis Summary Statistics
