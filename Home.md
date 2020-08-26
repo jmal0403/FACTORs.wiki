@@ -175,6 +175,7 @@ fviz_pca_ind(res.pca.1, geom="text",cex=0.8, habillage=label.3, addEllipses=TRUE
 From the PCA results, we removed the 2 monocyte outliers. Our transcriptome-wide QC involves removing lowly expressed transcripts, entropy filtering, TMM normalization, and batch correction. The figure below shows the pre- and post-quality control metrics at the sample-level (top) and transcriptome-wide (bottom). Please see the manuscript for additional details.   
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_04.png]]
+
 **Figure 4. Pre and post QC mRNA abundance levels for 10 Monocytes and 12 Resting Macrophages**]
 
 Now that the data is cleaned and normalized, we can classify our samples. In this example we used limma for differential expression analysis and marker gene selection. First, we must create the phenotype definitions for each dataset. Remember, we are classifying M0 monocytes against a background of other mononuclear cells.   
@@ -209,7 +210,9 @@ with(subset(fit.1.df, fit.df$P.Value<0.01 & abs(fit.df$logFC)>2), points(fit.df$
 
 ```
 
-![**Figure 5. Volcano plot of DE transcripts for M0 Monocytes **](images/Figure_05.png)
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_05.png]]
+
+**Figure 5. Volcano plot of DE transcripts for M0 Monocytes **
 
 ### Generate functional eigenvectors
 
