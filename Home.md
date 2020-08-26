@@ -94,8 +94,8 @@ plotCorrFunc(CCF.01, sig.1, title.1)
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_02.png]]
 
-**Figure 2. Traditional functional enrichment versus functional eigenvectors for cell type identification. .**
-To demonstrate SECRETs, we constructed functional eigenvectors or FEVs from two gene lists with log fold-change (logFC) statistics obtained from two studies on peripheral blood mononuclear cells (PBMC). RGEP_01.txt or FEV_01 consists of 547 marker genes from 22 PBMC types and RGEP_02.txt or FEV_02 consists of 200 marker genes from 80,604 PBMCs. A) provides the overlap between the two gene sets with a hypergeometric p-value of 6.525e-16 for 32 shared marker genes in a population of 20,000 genes; B) provides the top three KEGG pathway enrichment terms and adjusted p-values for these 32 shared PBMC gene markers; and C) provides our novel functional eigenvector cross-correlation function (CCF) hypothesis testing method for FEV_01 and FEV_02. The vertical gold bars represent the correlations between the two sets of logFC statistics for all overlapping genes (N=36). All functional association statistics are positively correlated. The CCF significance threshold was 0.074. The CCF p-value of the two blood cell eigenvectors is 5.031e-09. KEGG pathway enrichment provides ‘Hematopoietic cell lineage’ as the most significant functional enrichment term. Functional eigenvector CCF testing is consistent with traditional functional enrichment testing but provides a more precise method for identifying cell types using direct, gene-level functional association statistics.    
+**Figure 2. Traditional functional enrichment versus functional eigenvectors for cell type identification.**
+To demonstrate SECRETs, we constructed functional eigenvectors or FEVs from two gene lists with log fold-change (logFC) statistics obtained from two studies on peripheral blood mononuclear cells (PBMC). RGEP_01.txt or FEV_01 consists of 547 marker genes from 22 PBMC types and RGEP_02.txt or FEV_02 consists of 200 marker genes from 80,604 PBMCs. Figure 2 provides the overlap between the two gene sets with a hypergeometric p-value of 6.525e-16 for 32 shared marker genes in a population of 20,000 genes.   
 
 ## Conclusions
 
@@ -166,7 +166,9 @@ res.pca.2 <- prcomp(t(X.2),  scale = TRUE)
 fviz_pca_ind(res.pca.1, geom="text",cex=0.8, habillage=label.3, addEllipses=TRUE) + labs(title ="PCA of 12 Monocytes and 12 Resting Macrophages")
 ```
 
-![**Figure 3. PCA of 12 Monocytes and 12 Resting Macrophages **](images/Figure_03.png)
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_03.png]]
+
+**Figure 3. PCA of 12 Monocytes and 12 Resting Macrophages **
 
 ### Transcriptome-wide QC
 
