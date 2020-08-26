@@ -1,4 +1,4 @@
----
+```
 title: "SECRETs or SinglE-Cell deRived EigenTraits"
 author: "John Stephen Malamon"
 data: "August 2, 2020"
@@ -7,7 +7,7 @@ vignette: >
   %\VignetteIndexEntry{SECRETs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
----
+```
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -35,6 +35,8 @@ FEVs were born out of necessity. In working with many hundreds of genes and thou
 
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_01.png]]
+```
+```
 **Figure 1. Overview of SECRETs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing.
 
 ## Description
