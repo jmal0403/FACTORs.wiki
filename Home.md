@@ -265,7 +265,7 @@ To quantify and compare how DEA and SVM perform under high noise conditions, we 
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_07.png]]
 
-**Figure 7. Noise Spike-in for 10 control monocytes and 12 M0 macrophages. 45% normally distributed additive noise was spiked-in to all 22 samples. The control mRNA distribution is colored in green and the spiked-in mRNA is colored in pink. The spiked-in data shows a significantly higher range and standard deviation in mRNA abundance. 
+**Figure 7. Noise Spike-in for 10 control monocytes and 12 M0 macrophages.** 45% normally distributed additive noise was spiked-in to all 22 samples. The control mRNA distribution is colored in green and the spiked-in mRNA is colored in pink. The spiked-in data shows a significantly higher range and standard deviation in mRNA abundance. 
 
 ```
 X1.noise<-addNoise(as.data.frame(X.1), variables = NULL, noise = 45, method = "additive")
