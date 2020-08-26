@@ -33,7 +33,9 @@ FEVs were born out of necessity. In working with many hundreds of genes and thou
 ### - Functional eigenvector construction
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
-[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_01.png|alt=**Figure 1. Overview of SECRETs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing.]]
+
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_01.png]]
+**Figure 1. Overview of SECRETs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing.
 
 ## Description
 
