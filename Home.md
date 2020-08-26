@@ -234,13 +234,11 @@ rownames(M0.02.SECRET)<-make.unique(as.character(M0.b.SECRET$SYMBOL), sep="")
 M0.0b.SECRET$SYMBOL=NULL
 
 M0.SECRET<-generateSECRET(M0.a.SECRET, M0.b.SECRET)
-
 ``` 
 
 ### CCF hypothesis testing
 ```
 CCF.M0<- crossCorr(M0.SECRET, plot=FALSE)
-
 ```
 
 ### Calculate CCF significance threshold
