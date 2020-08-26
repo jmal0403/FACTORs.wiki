@@ -2,14 +2,7 @@
 Title: "SECRETs or SinglE-Cell deRived EigenTraits"
 Author: "John Stephen Malamon"
 Date: "August 2, 2020"
-
 ```
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
 ```
 ```{r setup}
 library(SECRETs)
