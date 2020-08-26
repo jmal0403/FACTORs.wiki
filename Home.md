@@ -7,7 +7,6 @@ Date: "August 26, 2020"
 # Installation:
 ```
 devtools::install_github("jmal0403/SECRETs")
-
 ```
 
 # Introduction:
