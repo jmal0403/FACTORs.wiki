@@ -1,12 +1,8 @@
 ```
-title: "SECRETs or SinglE-Cell deRived EigenTraits"
-author: "John Stephen Malamon"
-data: "August 2, 2020"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{SECRETs}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
+Title: "SECRETs or SinglE-Cell deRived EigenTraits"
+Author: "John Stephen Malamon"
+Date: "August 2, 2020"
+
 ```
 
 ```{r, include = FALSE}
