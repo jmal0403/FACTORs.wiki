@@ -3,6 +3,13 @@ Title: "SECRETs or SinglE-Cell deRived EigenTraits"
 Author: "John Stephen Malamon"
 Date: "August 26, 2020"
 ```
+
+# Installation:
+```
+devtools::install_github("jmal0403/SECRETs")
+
+```
+
 ```
 library(SECRETs)
 ```
