@@ -254,6 +254,10 @@ pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
 ```
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]]
 
+**Figure 6. Functional eigenvectors for the cross-study comparison of conserved gene markers and programs in resting (M0) macrophages**
+
+To identify conserved gene expression programs and to demonstrate a cross-study interpretation, we leveraged differential expression analysis to construct functional eigenvectors or FEVs from two studies on monocyte activation states using high density scRNA data. FEV_M0_01 consists of 1,000 marker genes derived from 12 M0 macrophages and FEV_M0_02 consists of 1,000 marker genes derived from 3 M0 macrophages. A) provides the overlap between the two sets with a hypergeometric p-value of 1.422e-14 for 101 shared marker genes in a population of 22,282 genes
+
 ### CCF Interpretation
 
 The CCF reaches a maximum value of just over 0.95 and is well-normalized. All 101 logFC values are positively correlated in the two studies. The CCF p-value provides high statistical confidence in these 101 marker genes as active regulatory proteins in M0 macrophages. Thus, we have provided 101 cross-study consistent gene markers for identifying M0 monocytes. 
