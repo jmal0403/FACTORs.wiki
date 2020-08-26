@@ -36,7 +36,7 @@ FEVs were born out of necessity. In working with many hundreds of genes and thou
 
 
 
-[[https://github.com/jmal0403/SECRETs/images/Figure_01.png|alt=octocat]]
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_01.png|alt=octocat]]
 
 ## Description
 
