@@ -205,7 +205,6 @@ Let's see a volcano plot of the results.
 library(EnhancedVolcano)
 volcanoplot(fit.1, highlight=20, coef=2, xlab = "Log2 Fold Change", ylab = NULL, pch=16, cex=0.35, names=fit$genes$SYMBOL)
 with(subset(fit.1.df, fit.df$P.Value<0.01 & abs(fit.df$logFC)>2), points(fit.df$logFC, -log10(fit.df$P.Value), pch=20, col="red", cex=0.5))
-
 ```
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_05.png]]
@@ -246,7 +245,9 @@ n.used=length(CCF.M0)
 CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
 pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
 ```
-[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]] **Figure 6. Functional eigenvectors for the cross-study comparison of conserved gene markers and programs in resting (M0) macrophages** To identify conserved gene expression programs and to demonstrate a cross-study interpretation, we leveraged differential expression analysis to construct functional eigenvectors or FEVs from two studies on monocyte activation states using high density scRNA data. FEV_M0_01 consists of 1,000 marker genes derived from 12 M0 macrophages and FEV_M0_02 consists of 1,000 marker genes derived from 3 M0 macrophages. A) provides the overlap between the two sets with a hypergeometric p-value of 1.422e-14 for 101 shared marker genes in a population of 22,282 genes
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]] 
+
+**Figure 6. Functional eigenvectors for the cross-study comparison of conserved gene markers and programs in resting (M0) macrophages** To identify conserved gene expression programs and to demonstrate a cross-study interpretation, we leveraged differential expression analysis to construct functional eigenvectors or FEVs from two studies on monocyte activation states using high density scRNA data. FEV_M0_01 consists of 1,000 marker genes derived from 12 M0 macrophages and FEV_M0_02 consists of 1,000 marker genes derived from 3 M0 macrophages. A) provides the overlap between the two sets with a hypergeometric p-value of 1.422e-14 for 101 shared marker genes in a population of 22,282 genes
 
 ### CCF Interpretation
 
