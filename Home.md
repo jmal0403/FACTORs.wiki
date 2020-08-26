@@ -4,7 +4,6 @@ Author: "John Stephen Malamon"
 Date: "August 2, 2020"
 ```
 ```
-```{r setup}
 library(SECRETs)
 ```
 # Introduction:
