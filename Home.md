@@ -295,10 +295,8 @@ svm.c <- train(
 svm.n <- train(
   as.factor(pheno.1)~., data = X1.n.df, method = method,
   scale = FALSE, trControl = trainControl("repeatedcv", number = 10, repeats=5))
-
 ```
 Next, we retrieve the variable (feature) importances scores and convert to a data.frame. 
-
 ```
 imp.1<- varImp(svm.c, scale=FALSE)
 imp.1.df<-as.data.frame(imp.1$importance)
@@ -309,14 +307,12 @@ imp.2<- varImp(svm.n, scale=FALSE)
 imp.2.df<-as.data.frame(imp.2$importance)
 importanceOrder=order(-imp.2.df[,1])
 imp.2.df.order<-imp.2.df[importanceOrder,]
-
 ```
 Count the intersection of the two sets. 
 
 ```
 top.N=1000
 sum(rownames(imp.1.df[1:top.N,]) %in% rownames(imp.2.df[1:top.N,]))
-
 ```
 ### Conclusion
 
