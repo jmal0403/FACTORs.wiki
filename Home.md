@@ -10,10 +10,11 @@ devtools::install_github("jmal0403/SECRETs")
 
 ```
 
+# Introduction:
+
 ```
 library(SECRETs)
 ```
-# Introduction:
 
 The functional eigenvector (FEV) is the discrete probability mass function of calculated functional association statistics (FAS) for each member (gene, transcript, or protein) of a result set. FEVs act as flexible containers and filters for comparing reference gene expression profiles (RGEPs) derived from functional association summary statistics (text.file) or high-dimensional single-cell RNA sequencing data (scRNA) within and across experiments.
 
