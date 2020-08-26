@@ -72,7 +72,6 @@ Next, we will calculate the significance threshold for the CCF.  The calcCCF_Pva
 
 ``` 
 sig.1 <-calcSignificanceLevel(PBMC.FEV)
-
 ```
 ### Calculate the CCF significance threshold 
 
@@ -89,7 +88,6 @@ Now, let's plot the CCF function of the two FEVs.
 ``` 
 title.1=paste("CCF of FEV_01 and FEV_02 ( p-value=", format(pval.1, digits=4), ")")
 plotCorrFunc(CCF.01, sig.1, title.1)
-
 ```
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_02.png]]
