@@ -1,7 +1,7 @@
 ---
 title: "SECRETs or SinglE-Cell deRived EigenTraits"
 author: "John Stephen Malamon"
-data: "August 2, 2020"
+date: "August 2, 2020"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{SECRETs}
@@ -33,7 +33,10 @@ FEVs were born out of necessity. In working with many hundreds of genes and thou
 ### - Functional eigenvector construction
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
-![**Figure 1. Overview of SECRETs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing.](SECRETS/images/Figure_01.png)
+
+
+
+[[https://github.com/jmal0403/SECRETs/images/Figure_01.png|alt=octocat]]
 
 ## Description
 
