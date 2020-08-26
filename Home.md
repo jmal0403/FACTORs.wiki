@@ -239,7 +239,7 @@ CCF.M0<- crossCorr(M0.SECRET, plot=FALSE)
 sig.M0 <-calcSignificanceLevel(M0.SECRET)
 ```
 
-#### Calculate the CCF p-value
+### Calculate the CCF p-value
 ```
 n.used=length(CCF.M0)
 CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
