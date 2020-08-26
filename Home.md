@@ -252,7 +252,7 @@ n.used=length(CCF.M0)
 CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
 pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
 ```
-[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.png]]
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]]
 
 ### CCF Interpretation
 
