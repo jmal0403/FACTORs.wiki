@@ -261,6 +261,8 @@ SECRETs (Figure 1) is highly generalizable and extensible to any conceivable cel
 
 ## Demonstration 3 - Spike-in/Noise Analysis of Differential Expression Analysis (DEA) versus the Support Vector Machine (SVM) Classification
 
+# Introduction:
+
 To quantify and compare how DEA and SVM perform under high noise conditions, we spiked-in 45% normally distributed additive noise to the 10 control monocytes and 12 M0 macrophages provided by Abbas et al. (GSE22886). 
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_07.png]]
