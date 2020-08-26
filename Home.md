@@ -166,9 +166,7 @@ fviz_pca_ind(res.pca.1, geom="text",cex=0.8, habillage=label.3, addEllipses=TRUE
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_03.png]]
 
-**Figure 3. PCA of 12 Monocytes and 12 Resting Macrophages**
-
-1st and 2nd principal components for all 22,283 transcripts labeled by cell activation state (Mono and M0). Monocyte samples are colored in blue and M0 macrophages are colored in red). Two monocyte sample outliers, GSM565334 and GSM565335, were identified and removed. 
+**Figure 3. PCA of 12 Monocytes and 12 Resting Macrophages** 1st and 2nd principal components for all 22,283 transcripts labeled by cell activation state (Mono and M0). Monocyte samples are colored in blue and M0 macrophages are colored in red). Two monocyte sample outliers, GSM565334 and GSM565335, were identified and removed. 
 
 ### Transcriptome-wide QC
 
@@ -176,9 +174,7 @@ From the PCA results, we removed the 2 monocyte outliers. Our transcriptome-wide
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_04.png]]
 
-**Figure 4. Pre and post QC mRNA abundance levels for 10 Monocytes and 12 Resting Macrophages**
-
-Top row provides raw or pre-QC (left) and post-QC (right) log2 mRNA abundance (TPM) for 12 monocyte and 12 inactivated (M0) macrophages. Bottom row provides raw or pre-QC (left) and post-QC (right) log2 mRNA abundance (TPM) distributions for 22,283 transcripts. TMM and empirical Bayesian normalization were used to stabilize sample means and normalize the transcriptome. 
+**Figure 4. Pre and post QC mRNA abundance levels for 10 Monocytes and 12 Resting Macrophages** Top row provides raw or pre-QC (left) and post-QC (right) log2 mRNA abundance (TPM) for 12 monocyte and 12 inactivated (M0) macrophages. Bottom row provides raw or pre-QC (left) and post-QC (right) log2 mRNA abundance (TPM) distributions for 22,283 transcripts. TMM and empirical Bayesian normalization were used to stabilize sample means and normalize the transcriptome. 
 
 Now that the data is cleaned and normalized, we can classify our samples. In this example we used limma for differential expression analysis and marker gene selection. First, we must create the phenotype definitions for each dataset. Remember, we are classifying M0 monocytes against a background of other mononuclear cells.   
 
@@ -214,13 +210,11 @@ with(subset(fit.1.df, fit.df$P.Value<0.01 & abs(fit.df$logFC)>2), points(fit.df$
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_05.png]]
 
-**Figure 5. Volcano plot of DE transcripts for M0 Monocytes**
-
-Log10 p-value (y-axis) and log2 fold change (FC) of gene expression (x-axis) from differential expression analysis (DEA) for 22,283 post-QC transcripts. ‘NS’ or not significant is plotted in grey and are DE transcripts with a log2 FC less than four times and a p-value greater than 1e-05. ‘P’ or significant for p-value only is plotted in blue and are DE transcripts with a log2 FC less than four times and a p-value less than 1e-05. ‘P & Log2 FC’ is plotted in red and labeled by gene symbol and are DE transcripts with a log2 FC greater than four times and a p-value less than 1e-05.
+**Figure 5. Volcano plot of DE transcripts for M0 Monocytes** Log10 p-value (y-axis) and log2 fold change (FC) of gene expression (x-axis) from differential expression analysis (DEA) for 22,283 post-QC transcripts. ‘NS’ or not significant is plotted in grey and are DE transcripts with a log2 FC less than four times and a p-value greater than 1e-05. ‘P’ or significant for p-value only is plotted in blue and are DE transcripts with a log2 FC less than four times and a p-value less than 1e-05. ‘P & Log2 FC’ is plotted in red and labeled by gene symbol and are DE transcripts with a log2 FC greater than four times and a p-value less than 1e-05.
 
 ### Generate functional eigenvectors
 
-Now that we have congruent FAS from two independent studies on monocyte activation states, we can construct FEVs for each datset. 
+Now that we have congruent FAS from two independent studies on monocyte activation states, we can construct FEVs for each dataset. 
 
 ```
 # Extract top 1000 transcripts ranked by p-value with logFC values
@@ -252,11 +246,7 @@ n.used=length(CCF.M0)
 CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
 pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
 ```
-[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]]
-
-**Figure 6. Functional eigenvectors for the cross-study comparison of conserved gene markers and programs in resting (M0) macrophages**
-
-To identify conserved gene expression programs and to demonstrate a cross-study interpretation, we leveraged differential expression analysis to construct functional eigenvectors or FEVs from two studies on monocyte activation states using high density scRNA data. FEV_M0_01 consists of 1,000 marker genes derived from 12 M0 macrophages and FEV_M0_02 consists of 1,000 marker genes derived from 3 M0 macrophages. A) provides the overlap between the two sets with a hypergeometric p-value of 1.422e-14 for 101 shared marker genes in a population of 22,282 genes
+[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]] **Figure 6. Functional eigenvectors for the cross-study comparison of conserved gene markers and programs in resting (M0) macrophages** To identify conserved gene expression programs and to demonstrate a cross-study interpretation, we leveraged differential expression analysis to construct functional eigenvectors or FEVs from two studies on monocyte activation states using high density scRNA data. FEV_M0_01 consists of 1,000 marker genes derived from 12 M0 macrophages and FEV_M0_02 consists of 1,000 marker genes derived from 3 M0 macrophages. A) provides the overlap between the two sets with a hypergeometric p-value of 1.422e-14 for 101 shared marker genes in a population of 22,282 genes
 
 ### CCF Interpretation
 
