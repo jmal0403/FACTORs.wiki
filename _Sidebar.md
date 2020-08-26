@@ -10,4 +10,4 @@
 * [Demo 3: Conclusion](https://github.com/jmal0403/SECRETs/wiki#conclusions-1)
 * [Demo 3: Spike-in/Noise Analysis of Differential Expression Analysis (DEA) versus the Support Vector Machine (SVM) Classification](https://github.com/jmal0403/SECRETs/wiki#demonstration-3---spike-innoise-analysis-of-differential-expression-analysis-dea-versus-the-support-vector-machine-svm-classification)  
 * [Demo 3: Introduction](https://github.com/jmal0403/SECRETs/wiki#introduction-2)
-* [Demo 3: Conclusion] (https://github.com/jmal0403/SECRETs/wiki#conclusions-2)
+* [Demo 3: Conclusion](https://github.com/jmal0403/SECRETs/wiki#conclusion)
