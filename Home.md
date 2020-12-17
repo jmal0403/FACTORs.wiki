@@ -6,18 +6,18 @@ Date: "December 17, 2020"
 
 # Installation:
 ```
-devtools::install_github("jmal0403/SECRETs")
+devtools::install_github("jmal0403/FACTORs")
 ```
 
 # Introduction:
 
 ```
-library(SECRETs)
+library(FACTORs)
 ```
 
-The functional eigenvector (FEV) is the discrete probability mass function of calculated functional association statistics (FAS) for each member (gene, transcript, or protein) of a result set. FEVs act as flexible containers and filters for comparing reference gene expression profiles (RGEPs) derived from functional association summary statistics (text.file) or high-dimensional single-cell RNA sequencing data (scRNA) within and across experiments.
+The functional association vector is the discrete probability mass function of calculated functional association statistics for each member (gene, transcript, or protein) of a result set. FACTORs act as flexible containers and filters for comparing reference gene expression profiles (RGEPs) derived from functional association summary statistics (text.file) or high-dimensional single-cell RNA sequencing data (scRNA) within and across experiments.
 
-FEVs were born out of necessity. In working with many hundreds of genes and thousands of annotation results, we needed a precise and standardized method for directly comparing and testing functional association statistics at the molecular level. Thus, we developed the FEV as the container and filter for functional hypothesis testing using direct and congruent functional association statistics (FAS). We propose functional eigenvectors as a new and improved paradigm for increasing biological relevance and precision in defining function in an area where multiple hypothesis testing is largely uncontrolled.
+FACTORs were born out of necessity. In working with many hundreds of genes and thousands of functional annotation results, we needed a precise and standardized method for directly comparing and testing functional association statistics at the molecular level. The hypergeometric p-value typically used to test and compare gene sets does not provide information concerning each member (gene, transcript, or protein) of a result set. Furthermore, there is currently no tool for comparing and testing result sets across studies. Thus, we developed the FEV as the container and filter for functional hypothesis testing using direct and congruent functional association statistics (FAS). We propose functional eigenvectors as a new and improved paradigm for increasing biological relevance and precision in defining function in an area where multiple hypothesis testing is largely uncontrolled.
 
 # Overview:
 
@@ -28,39 +28,39 @@ FEVs were born out of necessity. In working with many hundreds of genes and thou
 ### - Functional eigenvector construction
 ### - Functional cross-correlation function (CCF) hypothesis testing
 
-[[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_01.png]]
+[[https://github.com/jmal0403/FACTORs/blob/master/images/Figure_01.png]]
 
-**Figure 1. Overview of SECRETs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing. Functional eigenvectors or FEVs are the ordered functional association statistics of experimental gene, transcript, or protein datasets. Functional eigenvectors can be constructed from any gene, transcript, or protein list with supplied functional association, rank, or weighting scores. SinglE-Cell deRived EigenTraits or SECRETs are constructed from high-dimensional scRNA counts using differential expression, linear regression, or machine learning algorithms and can be defined at different levels of structural organization, such as a cell type or a more specific functional definition, such as cell state or phenotype. SECRETs provide a precise, standardized, and flexible methodology for defining and directly testing functional associations, terms, and ontologies at the molecular-level within and across experiments.   
+**Figure 1. Overview of FACTORs framework.** Our novel framework consists of four main components: quality control, automated variable or gene marker selection, functional eigenvector construction, and functional cross-correlation hypothesis testing. Functional association vector or FACTORs are the ordered functional association statistics of experimental gene, transcript, or protein datasets. FACTORs can be constructed from any gene, transcript, or protein list with supplied functional association, rank, or weighting scores. Functional Association veCTORs or FACTORs are constructed from high-dimensional scRNA counts using differential expression, linear regression, or machine learning algorithms and can be defined at different levels of structural organization, such as a cell type or a more specific functional definition, such as cell state or phenotype. FACTORs provide a precise, standardized, and flexible methodology for defining and directly testing functional associations, terms, and ontologies at the molecular-level within and across experiments.   
 
 
 ## Description
 
-Functional eigenvectors can be constructed from any gene, transcript, or protein list with supplied functional association, rank, or weighting scores. SinglE-Cell deRived EigenTraits or SECRETs are constructed from high-dimensional scRNA counts using differential expression, linear regression, or machine learning algorithms and can be defined at different levels according to the phenotype under study, such as cell type, cell state, treatment or other phenotype. SECRETs provide a precise, standardized, and flexible methodology for defining and directly testing functional associations, terms, and ontologies at the molecular-level within and across experiments.   
+FACTORs can be constructed from any gene, transcript, or protein list with supplied functional association, rank, or weighting scores. FACTORs are constructed from high-dimensional scRNA counts using differential expression, linear regression, or machine learning algorithms and can be defined at different levels according to the phenotype under study, such as cell type, cell state, treatment or other phenotype. FACTORs provide a precise, standardized, and flexible methodology for defining and directly testing functional associations, terms, and ontologies at the molecular-level within and across experiments.   
 
-## Demonstration 1 - Functional Eigenvectors using Differential Expression Analysis Summary Statistics
+## Demonstration 1 - FACTORs using Differential Expression Analysis Summary Statistics
 
 ### Introduction
 
-To demonstrate the utility and advantage of FEVs, we performed eigenvector construction and CCF hypothesis testing on two RGEPs derived from peripheral blood mononuclear cells (PBMCs). The first text file (RGEP_01.txt) consists of 547 marker genes provided by Abbas et al. (2005). RGEP_01.txt contains log2FC values from 22 distinct PBMCs. The second text file (RGEP_02.txt) consists of 200 marker genes from 80,604 blood cells provided by the Single Cell Expression Atlas (SCEA). Our goal is to demonstrate cell-level specificity by using FEVs to systematically test the correlation of differentially expressed gene markers from two independant studies on PBMCs. 
+To demonstrate the utility and advantage of FACTORs, we performed functional vector construction and CCF hypothesis testing on two RGEPs derived from peripheral blood mononuclear cells (PBMCs). The first text file (RGEP_01.txt) consists of 547 marker genes provided by Abbas et al. (2005). RGEP_01.txt contains log2FC values from 22 distinct PBMCs. The second text file (RGEP_02.txt) consists of 200 marker genes from 80,604 blood cells provided by the Single Cell Expression Atlas (SCEA). Our goal is to demonstrate cell-level specificity by using FACTORs to systematically test the correlation of differentially expressed gene markers from two independent studies on PBMCs. 
 
 
 ### Pre-process the data
 
-First, we will load the raw data files and construct functional eigenvectors for the two PBMC DEA statistics.
+First, we will load the raw data files and construct functional association vectors for the two PBMC DEA statistics.
 
 ``` 
-library("SECRETs")
+library("FACTORs")
 
 test.01.file <- system.file("extdata", "test_01.txt", package = "SECRETs")
 test.02.file <- system.file("extdata", "test_02.txt", package = "SECRETs")
 PBMC.01.FEV<-loadGeneList(test.01.file)
 PBMC.02.FEV<-loadGeneList(test.02.file)
-dim(PBMC.01.FEV)
-dim(PBMC.02.FEV)
+dim(PBMC.01.FAV)
+dim(PBMC.02.FAV)
 ```
-### Generate functional eigenvectors
+### Generate functional association vectors
 
-Next, we will join the two FEVs as one data.frame with the generateSECRET() function. The resulting data.frame contains the union of the two gene sets with a column for each of the two functional association statistics. Here, we are using the log fold change (logFC). Non-overlapping genes are assigned a logFC of zero.    
+Next, we will join the two FAVs as one data.frame with the generateSECRET() function. The resulting data.frame contains the union of the two gene sets with a column for each of the two functional association statistics. Here, we are using the log fold change (logFC). Non-overlapping genes are assigned a logFC of zero.    
 
 ``` 
 PBMC.FEV<-generateSECRET(PBMC.01.FEV, PBMC.02.FEV)
