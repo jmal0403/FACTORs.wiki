@@ -1,7 +1,7 @@
 ```
-Title: "SECRETs or SinglE-Cell deRived EigenTraits"
+Title: "FACTORs or Functional Association veCTORs"
 Author: "John Stephen Malamon"
-Date: "August 26, 2020"
+Date: "December 17, 2020"
 ```
 
 # Installation:
