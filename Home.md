@@ -133,30 +133,37 @@ library(caret)
 
 ``` 
 ### Pre-process the data 
-First, link to the GEO directories containing the CEL files.
+First, link to the GEO directories containing the CEL files. Important! The path will be unique to your file system. For example, my paths are:
+
+dir.1="/Users/malamonj/Functional Genomics/GSE22886_RAW"
+dir.2="/Users/malamonj/Functional Genomics/GSE35495_RAW"
+
+Please update your path accordingly. 
 
 ``` 
-dir.1="/path/GSE22886_RAW"
+dir.1="/[YOUR_PATH]/GSE22886_RAW"
 celFiles.1 <- list.files(dir.1, pattern = "CEL.gz", full.names=TRUE)
 
-dir.2="/path/GSE35495_RAW"
+dir.2="/[YOUR_PATH]/GSE35495_RAW"
 celFiles.2 <- list.files(dir.2, pattern = "CEL.gz", full.names=TRUE)
 
 ``` 
 
-Next, load the datasets and run the rma() function. The Robust Mulitchip Average performs robust sample- and transcriptome-wide normalizations as outlined in Irizarry et. al (2003).  
+Next, load the datasets and run the rma() function. The Robust Mulitchip Average performs robust sample- and transcriptome-wide normalizations as outlined in Irizarry et. al (2003).   
 
 ``` 
 batch.1 <- ReadAffy(filenames=celFiles.1[1:114])
 batch.2 <- ReadAffy(filenames=celFiles.2[1:15])
 eset.1 <- affy::rma(batch.1)
 eset.2 <- affy::rma(batch.2)
+
 ``` 
 Reduce the first expression set to 10 control monocytes and 12 M0 macrophages. Two control monocytes were dropped in the sample-level quality control step. 
 
 ``` 
 samples.1 <- c("GSM565330.CEL.gz", "GSM565331.CEL.gz","GSM565332.CEL.gz","GSM565333.CEL.gz","GSM565336.CEL.gz","GSM565337.CEL.gz","GSM565338.CEL.gz","GSM565339.CEL.gz","GSM565340.CEL.gz","GSM565341.CEL.gz","GSM565354.CEL.gz","GSM565355.CEL.gz","GSM565356.CEL.gz","GSM565357.CEL.gz","GSM565358.CEL.gz","GSM565359.CEL.gz","GSM565360.CEL.gz","GSM565361.CEL.gz","GSM565362.CEL.gz","GSM565363.CEL.gz","GSM565364.CEL.gz","GSM565365.CEL.gz")
 eset.1 = eset.1[, sampleNames(eset.1) %in% samples.1]
+
 ```
 
 Add the platform annotations. Both experiments were sequenced on the Affymetrix HG-U133A platform.   
@@ -164,6 +171,7 @@ Add the platform annotations. Both experiments were sequenced on the Affymetrix 
 ``` 
 eset.1 <- annotateEset(eset.1, hgu133a.db)
 eset.2 <- annotateEset(eset.2, hgu133a.db)
+
 ``` 
 
 Next, we'll subset the first matrix to only the relevant samples.
@@ -179,7 +187,8 @@ X.1 = as.matrix(exprs(eset.1.sub))
 X.2 = as.matrix(exprs(eset.2))
 res.pca.1 <- prcomp(t(X.1),  scale = TRUE)
 res.pca.2 <- prcomp(t(X.2),  scale = TRUE)
-fviz_pca_ind(res.pca.1, geom="text",cex=0.8, habillage=label.3, addEllipses=TRUE) + labs(title ="PCA of 12 Monocytes and 12 Resting Macrophages")
+fviz_pca_ind(res.pca.1, geom="text",cex=0.8, addEllipses=TRUE) + labs(title ="PCA of 12 Monocytes and 12 Resting Macrophages")
+
 ```
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_03.png]]
@@ -207,22 +216,24 @@ pheno.2<-c(0,0,0,0,0,0,1,1,1,0,0,0,0,0,0)
 design.1 <- model.matrix(~factor(pheno.1))
 design.2 <- model.matrix(~factor(pheno.2))
 
-# Run DEA
+# Run Differential Expression Analysis (DEA)
 fit.1 <- lmFit(eset.1.sub, design.1)
 fit.2 <- lmFit(eset.2, design.2)
 fit.1 <- eBayes(fit.1)
 fit.2 <- eBayes(fit.2)
 fit.1.df<-topTable(fit.1,coef=2, number=22283)
 fit.2.df<-topTable(fit.2,coef=2, number=22283)
+
 ```
 
 ### Differential Expression Analysis
 
 Let's see a volcano plot of the results. 
 ```
+BiocManager::install("EnhancedVolcano", force=TRUE)
 library(EnhancedVolcano)
 volcanoplot(fit.1, highlight=20, coef=2, xlab = "Log2 Fold Change", ylab = NULL, pch=16, cex=0.35, names=fit$genes$SYMBOL)
-with(subset(fit.1.df, fit.df$P.Value<0.01 & abs(fit.df$logFC)>2), points(fit.df$logFC, -log10(fit.df$P.Value), pch=20, col="red", cex=0.5))
+with(subset(fit.1.df, fit.1.df$P.Value<0.01 & abs(fit.1.df$logFC)>2), points(fit.1.df$logFC, -log10(fit.1.df$P.Value), pch=20, col="red", cex=0.5))
 ```
 
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_05.png]]
@@ -235,33 +246,36 @@ Now that we have congruent FAS from two independent studies on monocyte activati
 
 ```
 # Extract top 1000 transcripts ranked by p-value with logFC values
-top.N=1000
-M0.a.SECRET<-na.omit(fit.1.df[1:top.N,c(3,5)])
-M0.b.SECRET<-na.omit(fit.2.df[1:top.N,c(3,5)])
+top.N=1100
+M0.a.FACTOR <- na.omit(fit.1.df[1:top.N,c(3,5)])
+M0.b.FACTOR <- na.omit(fit.2.df[1:top.N,c(3,5)])
 
-rownames(M0.01.SECRET)<-make.unique(as.character(M0.a.SECRET$SYMBOL), sep="")
-M0.a.SECRET$SYMBOL=NULL
-rownames(M0.02.SECRET)<-make.unique(as.character(M0.b.SECRET$SYMBOL), sep="")
-M0.0b.SECRET$SYMBOL=NULL
+rownames(M0.a.FACTOR) <- make.unique(as.character(M0.a.FACTOR$SYMBOL), sep="")
+M0.a.FACTOR$SYMBOL = NULL
+rownames(M0.b.FACTOR) <- make.unique(as.character(M0.b.FACTOR$SYMBOL), sep="")
+M0.b.FACTOR$SYMBOL=NULL
 
-M0.SECRET<-generateSECRET(M0.a.SECRET, M0.b.SECRET)
+M0.FACTOR <- generateSECRET(M0.a.FACTOR, M0.b.FACTOR)
+
 ``` 
 
 ### CCF hypothesis testing
 ```
-CCF.M0<- crossCorr(M0.SECRET, plot=FALSE)
+CCF.M0 <- crossCorr(M0.FACTOR, plot=FALSE)
+
 ```
 
 ### Calculate CCF significance threshold
 ```
-sig.M0 <-calcSignificanceLevel(M0.SECRET)
+sig.M0 <- calcSignificanceLevel(M0.FACTOR)
+
 ```
 
 ### Calculate the CCF p-value
 ```
 n.used=length(CCF.M0)
 CCF.M0 <- with(CCF.M0, data.frame(lag, acf, n.used))
-pval.M0<-calcCCF_Pvalue(CCF.M0, n.used)
+pval.M0 <- calcCCF_Pvalue(CCF.M0)
 ```
 [[https://github.com/jmal0403/SECRETs/blob/master/images/Figure_06.jpg]] 
 
@@ -288,8 +302,14 @@ To quantify and compare how DEA and SVM perform under high noise conditions, we 
 **Figure 7. Noise Spike-in for 10 control monocytes and 12 M0 macrophages.** 45% normally distributed additive noise was spiked-in to all 22 samples. The control mRNA distribution is colored in green and the spiked-in mRNA is colored in pink. The spiked-in data shows a significantly higher range and standard deviation in mRNA abundance. 
 
 ```
-X1.noise<-addNoise(as.data.frame(X.1), variables = NULL, noise = 45, method = "additive")
-X1.n.df<-as.data.frame(X1.noise$xm)
+install.packages("devtools")
+library("devtools")
+devtools::install_github("hallucigenia-sparsa/seqtime")
+library(seqtime) 
+
+X1.noise <- addNoise(as.data.frame(X.1), noise.distrib = "norm")
+X1.n.df <- as.data.frame(X1.noise$xm)
+
 ```
 ### SVM Feature Selection
 
@@ -299,25 +319,23 @@ First, we ran DEA on the scRNA data with noise. Below, we provide the SVM classi
 method="svmLinear"
 pp.methods = c("center", "scale", "YeoJohnson", "nzv")
 
-svm.c <- train(
-  as.factor(pheno.1)~., data = X.1, method = method,
-  scale = FALSE, trControl = trainControl("repeatedcv", number = 10, repeats=5))
+svm.c <- train(as.factor(pheno.1)~., data = X.1, method = method, scale = FALSE, trControl = trainControl("repeatedcv", number = 10, repeats=5))
 
-svm.n <- train(
-  as.factor(pheno.1)~., data = X1.n.df, method = method,
-  scale = FALSE, trControl = trainControl("repeatedcv", number = 10, repeats=5))
+svm.n <- train(as.factor(pheno.1)~., data = X1.n.df, method = method, scale = FALSE, trControl = trainControl("repeatedcv", number = 10, repeats=5))
+
 ```
 Next, we retrieve the variable (feature) importances scores and convert to a data.frame. 
 ```
 imp.1<- varImp(svm.c, scale=FALSE)
 imp.1.df<-as.data.frame(imp.1$importance)
 importanceOrder=order(-imp.1.df[,1])
-imp.1.df.order<-imp.1.df[importanceOrder,]s
+imp.1.df.order<-imp.1.df[importanceOrder,]
 
 imp.2<- varImp(svm.n, scale=FALSE)
 imp.2.df<-as.data.frame(imp.2$importance)
 importanceOrder=order(-imp.2.df[,1])
 imp.2.df.order<-imp.2.df[importanceOrder,]
+
 ```
 Count the intersection of the two sets. 
 
