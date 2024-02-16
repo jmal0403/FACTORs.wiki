@@ -110,9 +110,18 @@ From this plot, we can see that all 32 genes with non-zero logFC values are posi
 
 ### Introduction
 
-To identify conserved gene expression markers and to demonstrate cross-study interpretation of mononuclear cell states, we will create FEVs using DEA on scRNA abundance levels obtained from the Gene Expression Omnibus (GEO). The first dataset is GSE22886 provided by Abbas et al. (2005) and GSE35495 provided by Martinez et al. (2013). GSE22886 provides 12 control monocytes and 12 M0 or resting macrophages. GSE35495 provides 6 control monocytes and 3 M0 macrophages. We will use differential expression analysis (DEA) to construct FEVs and perform functional CCF hypothesis testing for these two studies on cell activation states. To complete this demonstration, you will have to download the two sets of Affymetrix abundance or CEL.gz files. To start, install and load the following libraries.     
+To identify conserved gene expression markers and to demonstrate cross-study interpretation of mononuclear cell states, we will create FEVs using DEA on scRNA abundance levels obtained from the Gene Expression Omnibus (GEO). The first dataset is GSE22886 provided by Abbas et al. (2005) and GSE35495 provided by Martinez et al. (2013). GSE22886 provides 12 control monocytes and 12 M0 or resting macrophages. GSE35495 provides 6 control monocytes and 3 M0 macrophages. We will use differential expression analysis (DEA) to construct FEVs and perform functional CCF hypothesis testing for these two studies on cell activation states. To complete this demonstration, you will have to download the two sets of Affymetrix abundance or CEL.gz files. To start, install and load the following libraries. This can take up to 10 minutes, if you have not previously installed any of these packages.   
 
 ``` 
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("affy", force=TRUE)
+BiocManager::install("affycoretools", force=TRUE)
+BiocManager::install("sva", force=TRUE)
+BiocManager::install("hgu133a.db", force=TRUE)
+
+# Load the necessary packages
 library(affy)
 library(affycoretools)
 library(sva)
@@ -121,6 +130,7 @@ library(limma)
 library("factoextra")
 library("FactoMineR")
 library(caret)
+
 ``` 
 ### Pre-process the data 
 First, link to the GEO directories containing the CEL files.
@@ -131,6 +141,7 @@ celFiles.1 <- list.files(dir.1, pattern = "CEL.gz", full.names=TRUE)
 
 dir.2="/path/GSE35495_RAW"
 celFiles.2 <- list.files(dir.2, pattern = "CEL.gz", full.names=TRUE)
+
 ``` 
 
 Next, load the datasets and run the rma() function. The Robust Mulitchip Average performs robust sample- and transcriptome-wide normalizations as outlined in Irizarry et. al (2003).  
