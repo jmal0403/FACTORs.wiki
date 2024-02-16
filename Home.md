@@ -6,7 +6,7 @@ Date: "December 17, 2023"
 
 # Installation:
 ```
-devtools::install_github("jmal0403/FACTORs")
+devtools::install_github("jmal0403/FACTORs", force=TRUE)
 ```
 
 # Introduction:
@@ -49,14 +49,14 @@ To demonstrate the utility and advantage of FACTORs, we performed functional vec
 First, we will load the raw data files and construct functional association vectors for the two PBMC DEA statistics.
 
 ``` 
+library("SECRETs")
 library("FACTORs")
-
 test.01.file <- system.file("extdata", "test_01.txt", package = "SECRETs")
 test.02.file <- system.file("extdata", "test_02.txt", package = "SECRETs")
-PBMC.01.FEV<-loadGeneList(test.01.file)
-PBMC.02.FEV<-loadGeneList(test.02.file)
-dim(PBMC.01.FAV)
-dim(PBMC.02.FAV)
+PBMC.01.FEV <- loadGeneList(test.01.file)
+PBMC.02.FEV <- loadGeneList(test.02.file)
+dim(PBMC.01.FEV)
+dim(PBMC.02.FEV)
 ```
 ### Generate functional association vectors
 
@@ -71,22 +71,22 @@ head(PBMC.FEV)
 The FEV cross correlation function (CCF) is our method for functional hypothesis testing. To calculate the CCF of the two FEVs, execute the following code.  Then, we will convert the CCF object to a data.frame.
 
 ``` 
-CCF.01<-crossCorr(PBMC.FEV, plot=FALSE)
+CCF.01 <- crossCorr(PBMC.FEV, plot=FALSE)
 CCF.01.df <- with(CCF.01, data.frame(lag, acf, n.used))
 ```
 
 Next, we will calculate the significance threshold for the CCF.  The calcCCF_Pvalue() function returns the minimum correlation for statistical significance based on the assumption that the CCF of the null hypothesis is zero. In other words, randomly selected genes would correlate close to zero on average. The CCF significance threshold is two divided by the square root of the number of genes tested. Here, there are 715 distinct gene markers. 
 
 ``` 
-sig.1 <-calcSignificanceLevel(PBMC.FEV)
+sig.1 <- calcSignificanceLevel(PBMC.FEV)
 ```
 ### Calculate the CCF significance threshold 
 
 We would like to know if any of the genes pass the significance threshold. We can do so by executing the isCCF_Significant() function. 
 
 ``` 
-isCCF_Significant(CCF.01.df, sig.1)
-pval.1<-calcCCF_Pvalue(CCF.01.df)
+
+pval.1 <- calcCCF_Pvalue(CCF.01.df)
 ```
 Finally, we can calculate the CCF p-value based on the Z-score of the minimum correlation coefficient as compared to the significance threshold. For this example, we calculated a CCF significance of 0.0747. We assume a normal distribution with a standard deviation of one divided by the square root of the number of observation.    
 
